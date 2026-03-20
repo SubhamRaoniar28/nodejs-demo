@@ -46,3 +46,6 @@ This file records each command and project action performed while building this 
 9. Checked for an existing `.gitignore` with `rg --files -g '.gitignore'` and confirmed none existed.
 10. Created `.gitignore` with essential Node.js ignore rules for `node_modules`, environment files, npm debug logs, and `.DS_Store`.
 11. Updated `LEARNING.md` to record the `.gitignore` check and creation.
+12. Read `package.json` and `LEARNING.md` before adding npm scripts so the next change stays small and accurate.
+13. Updated `package.json` to add `"start": "node index.js"` and `"dev": "nodemon index.js"` while keeping the default test script unchanged.
+14. Updated `LEARNING.md` to record the new npm scripts.

@@ -1,12 +1,27 @@
-const express = require("express");
+require("dotenv").config();
 
-const app = express();
-const port = 3000;
+const app = require("./src/app");
+const { connectDB, sequelize } = require("./src/configs/db");
 
-app.get("/", (req, res) => {
-  res.send("Employee service is running");
-});
+const PORT = process.env.PORT || 3000;
 
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
-});
+const startServer = async () => {
+  try {
+    // DB connection
+    await connectDB();
+
+    // Sync models (dev only)
+    await sequelize.sync();
+
+    // Start server
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+
+  } catch (error) {
+    console.error("Failed to start server:", error);
+    process.exit(1);
+  }
+};
+
+startServer();
